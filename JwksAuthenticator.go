@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/lestrrat-go/jwx/v4/jwk"
+	"github.com/lestrrat-go/jwx/v4/jws"
 	"github.com/lestrrat-go/jwx/v4/jwt"
 )
 
@@ -47,7 +48,7 @@ func (j *JwksAuthenticator[T]) GetIdentity(token string) (T, error) {
 	// Verify signature and validate registered claims (exp, nbf, iat)
 	if _, err := jwt.Parse(
 		[]byte(token),
-		jwt.WithKeySet(jwkSet),
+		jwt.WithKeySet(jwkSet, jws.WithInferAlgorithmFromKey(true)),
 		jwt.WithVerify(true),
 		jwt.WithValidate(true),
 	); err != nil {
